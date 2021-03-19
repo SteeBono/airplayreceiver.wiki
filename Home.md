@@ -222,6 +222,8 @@ To understand how to decode 'x-apple-binary-plist' format, read this amazing art
 
 WARN: This response was sniffed by WireShark from my Smart TV (Samsung 7 Series 43) and not from an AppleTV.
 
+	------ REQUEST POST /pair-setup ------
+	
 	POST /pair-setup RTSP/1.0
 	Content-Length: 32
 	Content-Type: application/octet-stream
@@ -230,17 +232,28 @@ WARN: This response was sniffed by WireShark from my Smart TV (Samsung 7 Series 
 	Active-Remote: 2578169230
 	User-Agent: AirPlay/371.4.7
 
-	...............f.......|..1...Rt
+	...............d.......?..1...Rt
+	
+	------ RESPONSE POST /pair-setup ------
+	
+	RTSP/1.0 200 OK
+	Content-Type: application/octet-stream
+	Content-Length: 32
+	Server: AirTunes/220.68
+	CSeq: 1
+
+	....M.r..Ek!S.......b...r...s.P3
   
-Client (iOS Device) send this request to ask for our Ed25519 public key.
-It send a body of 32 bytes, we must return 32 bytes (our Ed25519 public key).
-
-**How it work?**  
-IDK. But you can ignore the request body and return the key.
-
-I have found this on internet:
-
-> Before AppleTV return 32 bytes value to the client, call 'FdkDecodeAudioFun8(rawData, 32, jg, out_size, 1, sessionId);' method.  
+Client (iOS Device) send this request to ask for our Ed25519 public key.  
+It send a body of 32 bytes and we must return 32 bytes.  
+You can ignore the request body and return the key.  
+    
+**How it work?** (IDK)
+  
+I have found this on internet:  
+  
+> 
+> Before AppleTV returns 32 bytes to the client, call 'FdkDecodeAudioFun8(rawData, 32, jg, out_size, 1, sessionId);' function where:  
 > * rawData: request body  
 > * 32: body length  
 > * jg: ???  
@@ -248,9 +261,123 @@ I have found this on internet:
 > * sessionId: id used to know current context (AppleTV supporting up to 16 sessions)  
 >  
 > Someone has found that method on 'libhpplayaudio.so' library.  
-> After some analysis they came up with this diagram:  
+> After some analysis and a lot of assembly code they came up with this diagram:  
 >  
 > ![2ab98ede70f02263e0ec17115ae7486b](https://user-images.githubusercontent.com/11635557/111709350-bbd0a200-8847-11eb-92cd-93d4b916d366.jpeg)  
 > 
 > -- <cite>https://www.itread01.com/hkeyxif.html</cite>
 
+    ------ REQUEST POST /pair-verify [CSeq: 2] ------
+    
+    POST /pair-verify RTSP/1.0
+    X-Apple-PD: 1
+    X-Apple-AbsoluteTime: 566789538
+    Content-Length: 68
+    Content-Type: application/octet-stream
+    CSeq: 2
+    DACP-ID: 6DF49EFF3D005B18
+    Active-Remote: 2578169230
+    User-Agent: AirPlay/371.4.7
+    
+    .....L?..Fl/...j.Z3...d.....J..s.i37...............a.......|..0...Rt
+    
+    ------ RESPONSE POST /pair-verify [CSeq: 2] ------
+    
+    RTSP/1.0 200 OK
+    Content-Type: application/octet-stream
+    Content-Length: 96
+    Server: AirTunes/220.68
+    CSeq: 2
+    
+    ..a..?..abme......3|
+    |k............r...s2d8..J
+    ..l.dd..a.....?....F..(..+ ..7f.~.x~..|.........
+
+    ------ REQUEST POST /pair-verify [CSeq: 3] ------
+
+    POST /pair-verify RTSP/1.0
+    X-Apple-PD: 1
+    X-Apple-AbsoluteTime: 566789538
+    Content-Length: 68
+    Content-Type: application/octet-stream
+    CSeq: 3
+    DACP-ID: 6DF49EFF3D005B18
+    Active-Remote: 2578169230
+    User-Agent: AirPlay/371.4.7
+
+    .............|.<....-..s.w...w....r...K.Lp...}.L
+    ..Q....r_o...T.k2."
+
+    ------ RESPONSE POST /pair-verify [CSeq: 3] ------
+
+    RTSP/1.0 200 OK
+    Content-Type: application/octet-stream
+    Content-Length: 0
+    Server: AirTunes/220.68
+    CSeq: 3
+
+Client (iOS Device) send 68 bytes request.  
+First 4 bytes 01 00 00 00 -> use 01 as flag to check type of verify.  
+  
+If flag is 01 the remaining bytes are divided as follows _[CSeq: 3]_: 
+* 32 bytes ecdh_their 
+* 32 bytes ed_their
+  
+Here we must create a ecdh_shared (ed_our + ecdh_theirs) used to initialize the AES CTR 128 chiper.  
+This ecdh_shared will also be used in the next request _[CSeq: 3]_, to verify the client's signature.
+
+The return packet is 96 bytes.
+* First 32 bytes is our ecdh_ours (generated w/ curve25519)
+* Second 64 bytes is the Ed25519 signature of (ecdh_ours + ecdh_theirs) encrypted with AES CTR 128 encryption.
+
+  
+If flag is 00 the remaining bytes are divided as follows _[CSeq: 3]_:
+* 64 bytes signature
+  
+Here we need to check the signature sent by the client to make sure everything went well.  
+We must initialize the AES CTR 128 chiper with ecdh_shared key and Verify the signature with Ed25519 algorithm.
+
+**How it work?** (IDK)
+  
+I have found this on internet:  
+  
+> 
+> Before AppleTV returns 96 bytes to the client, call 'FdkDecodeAudioFun9(rawData, 68, jg, out_size, 1, sessionId);' function where:  
+> * rawData: request body  
+> * 68: body length  
+> * jg: ???  
+> * out_size: response length  
+> * sessionId: id used to know current context (AppleTV supporting up to 16 sessions)  
+>  
+> After some analysis and a lot of assembly code they came up with this diagram:  
+> For more specific details see the source article.
+> 
+> ![7279fd9af02fb84dcded6b688af21b15](https://user-images.githubusercontent.com/11635557/111712740-88dddc80-884e-11eb-9e62-12768a681574.jpeg)  
+> 
+> -- <cite>https://www.itread01.com/hkeyxif.html</cite>
+
+    ------ REQUEST POST /fp-setup ------
+    
+    POST /fp-setup RTSP/1.0
+    X-Apple-ET: 32
+    Content-Length: 16
+    Content-Type: application/octet-stream
+    CSeq: 4
+    DACP-ID: 6DF49EFF3D005B18
+    Active-Remote: 2578169230
+    User-Agent: AirPlay/371.4.7
+
+    FPLY...............
+    
+    ------ RESPONSE POST /fp-setup ------
+    
+    RTSP/1.0 200 OK
+    Content-Length: 142
+    Date: Tue, 18 Dec 2018 01:32:17 GMT
+    Server: AirTunes/220.68
+    Content-Type: application/octet-stream
+
+    FPLY..............D.....K.L/...........a....?....vd.J...Z....g....q...f....h..A>
+    SK.[.r..t..E.......O.uY............U.B.....V.@...=.u....
+
+To be continued...

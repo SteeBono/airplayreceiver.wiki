@@ -536,6 +536,9 @@ You must return 32 bytes to the Client.
 First 12 bytes are fairplay header (0x46, 0x50, 0x4c, 0x59, 0x03, 0x01, 0x04, 0x00, 0x00, 0x00, 0x00, 0x14).  
 The remaining bytes are the last 20 bytes of the request.  
   
+### AirTunes - Mirroring Data Setup
+After the handshake protocol, there will be two SETUP requests used to initialize Mirroring.
+  
 	------ REQUEST SETUP rtsp:// [CSeq: 6] ------
 
 	SETUP rtsp://192.168.1.24/2893748923472384328 RTSP/1.0
@@ -557,5 +560,207 @@ The remaining bytes are the last 20 bytes of the request.
 	Content-Length: 0
 	Server: AirTunes/220.68
 	CSeq: 6
+	
+	------ REQUEST SETUP rtsp:// [CSeq: 10] ------
+	
+	SETUP rtsp://192.168.1.24/2893748923472384328 RTSP/1.0
+	Content-Length: 188
+	Content-Type: application/x-apple-binary-plist
+	CSeq: 10
+	DACP-ID: 6DF49EFF3D005B18
+	Active-Remote: 2578169230
+	User-Agent: AirPlay/415.3
+	
+	bplist00...Wstreams.........Ttype]timestampInfo_..streamConnectionID.n.	.....
+	.TnameUSubSu.
+
+	UBePxT.
+	.UAfPxT.
+	.UBefEn.
+	.UEmEnc.D...6QD......!/DFLOTZ]cfloux~................................
+	
+	------ RESPONSE SETUP rtsp:// [CSeq: 10] ------
+	
+	RTSP/1.0 200 OK
+	Content-Length: 120
+	Date: Tue, 18 Dec 2018 01:32:18 GMT
+	Content-Type: application/x-apple-binary-plist
+	Server: AirTunes/220.68
+
+	bplist00..l.n.....YeventPort...ZtimingPortWstreamsXdataPort....cTtype...
+	.	.E*;
+	2.@....=...............................L
   
-To be continued...
+The first request is 'x-apple-binary-plist' data, after decoding:  
+  	
+	// REQUEST [CSeq: 6] DECODED
+	<plist version="1.0">
+	  <dict>
+	    <key>et</key>
+	    <integer>32</integer>
+	    <key>eiv</key>
+	    <data>
+	      Ct34RID9D/KJALLCJzDWi==
+	    </data>
+	    <key>timingProtocol</key>
+	    <string>NTP</string>
+	    <key>sessionUUID</key>
+	    <string>532E49A1-E89A-75D3-A355-426614181992</string>
+	    <key>osName</key>
+	    <string>iPhone OS</string>
+	    <key>osBuildVersion</key>
+	    <string>18A8395</string>
+	    <key>sourceVersion</key>
+	    <string>420.4.7</string>
+	    <key>timingPort</key>
+	    <integer>60373</integer>
+	    <key>isScreenMirroringSession</key>
+	    <true/>
+	    <key>osVersion</key>
+	    <string>14.4.2</string>
+	    <key>ekey</key>
+	    <data>
+	      RlCFAVGFAQHFAAA7ASDDAALLvUD1C2vqRjLK9wtJY6v9AS9d5dLLzn2JSJ2ysNpS4VasdkFHlOkAusDqUeXzEoAiDLdF/5Y
+	    </data>
+	    <key>deviceID</key>
+	    <string>2A:1B:57:36:38:D4</string>
+	    <key>model</key>
+	    <string>iPhone13,3</string>
+	    <key>name</key>
+	      <string>SteeBono</string>
+	    <key>macAddress</key>
+	    <string>DC:2A:4C:A7:B2:E4</string>
+	  </dict>
+	</plist>
+  
+As you can see the first request give us useful informations like:  
+- ekey: AES Key (we have to save this data because we will need it later)
+- eiv: AES IV (we have to save this data because we will need it later)
+- timingPort: port used for the heartbeat (you can change in the response)  
+- timingProtocol: protocol used to send timing data  
+- isScreenMirroringSession: boolean used to indicate the type of streaming  
+  
+Response for the first request must be 200 OK with a 'x-apple-binary-plist' body like that:  
+  
+	<plist version="1.0">
+	<dict>
+	  <key>eventPort</key>
+	  <integer>52244</integer>
+	  <key>timingPort</key>
+	  <integer>7011</integer>
+	</plist>
+  
+Here you can return the same port used by AirTunes and manage timing and event requests directly from the AirTunes service.
+  
+Receiver response must contains the following:
+- eventPort: port used from the client to send events to the receiver  
+  
+Receiver response can contains the following:
+- timingPort: port used from the client to send heartbeat to the receiver (only if you want change the port sent from client)  
+  
+The second request is 'x-apple-binary-plist' data, after decoding:  
+  
+	<plist version="1.0">
+	<dict>
+	  <key>streams</key>
+	    <array>
+	      <dict>
+	        <key>type</key>
+	        <integer>110</integer>
+	        <key>timestampInfo</key>
+	        <array>
+	          <dict>
+	            <key>name</key>
+	            <string>SubSu</string>
+	          </dict>
+	          <dict>
+	            <key>name</key>
+	            <string>BePxT</string>
+	          </dict>
+	          <dict>
+	            <key>name</key>
+	            <string>AfPxT</string>
+	          </dict>
+	          <dict>
+	            <key>name</key>
+	            <string>BefEn</string>
+	          </dict>
+	          <dict>
+	            <key>name</key>
+	            <string>EmEnc</string>
+	          </dict>
+	        </array>
+	        <key>streamConnectionID</key>
+	        <integer>298347298472738472</integer>
+	      </dict>
+	    </array>
+	  </dict>
+	</plist>
+  
+As you can see the second request give us two useful infos:
+- type: type of streaming (110: screen mirroring, 96: audio streaming)
+- streamConnectionID: id of current connection (we have to save this data because we will need it later)
+
+Here you must initialize Mirroring Service on 7020 port to handle H264 data.  
+  
+Response for the second request must be 200 OK with a 'x-apple-binary-plist' body like that:  
+  
+	<plist version="1.0">
+	  <dict>
+	    <key>streams</key>
+	    <array>
+	      <dict>
+	        <key>dataPort</key>
+	        <integer>7020</integer>
+	        <key>type</key>
+	        <integer>110</integer>
+	      </dict>
+	    </array>
+	  </dict>
+	</plist>
+
+Receiver response must contains the following:
+- type: type of streaming
+- dataPort: port used from the client to send video streaming data to the receiver  
+  
+### AirPlay - Screen Mirroring
+  
+After the SETUP, the client will start sending the encrypted H264 video stream.
+  
+Filter used on WireShark: _(ip.src==RECEIVER_IP || ip.src==SENDER_IP) && (ip.dst==RECEIVER_IP || ip.dst==SENDER_IP) && ( udp || (tcp.srcport != SENDER_AIRTUNES_PORT && tcp.dstport != RECEIVER_AIRTUNES_PORT))_  
+In WireShark you can see the parsing by right-clicking -> UDP Package -> Decode As -> NTP.  
+  
+Before we can decrypt the video stream, we need to decrypt the AES Key received during the first SETUP request.  
+To decrypt the AES Key, we need the KeyMessage that we have saved after receiving the CSeq 5 request.
+  
+I'd like to explain how the AES key is decrypted, but I have no idea how it's done.  
+Below is a small piece of code that I wrote starting from the original written in C (OmgHax):
+  
+![OmgHax](https://user-images.githubusercontent.com/11635557/114273329-e57d8300-9a19-11eb-8dfb-18132b33eb5b.png)
+![OmgHax](https://user-images.githubusercontent.com/11635557/114273480-7c4a3f80-9a1a-11eb-83e6-5b472ac12073.png)
+  
+After decrypting the AES key, we can initialize the AES CTR Decrypter.  
+To initialize the CTR Decrypter we need to:  
+* Perform a combined hash between AES Key and Ecdh Shared (result: eaesHash)  
+* Perform a combined hash between a concatenation of "AirPlayStreamKey" + streamConnectionId and first 16 bytes of eaesHash (result: keyHash)  
+* Perform a combined hash between a concatenation of "AirPlayStreamIv" + streamConnectionId and first 16 bytes of eaesHash (result: ivHash)  
+* Take first 16 bytes of keyHash and ivHash to extract decrypted AES Key and decrypted AES IV  
+
+Something like this:  
+![method_hash_ctr_init](https://user-images.githubusercontent.com/11635557/114273771-ba942e80-9a1b-11eb-8cad-15819f5eabdf.png)
+  
+> The package we will receive from the client will be encrypted and will consist of:  
+> * payloadsize: size of encrypted data  
+> * payloadtype: type of data (0 - decrypt video data, 1 - process sps/pps)  
+> * payloadoption: ????  
+> * pts: data used to instantiate H264 Codec  
+> * other: ????  
+> * data: mirroring data (ENCRYPTED, we can DECRYPT with CTR Decrypter initialized in the previous step)  
+>  
+> After some analysis and a lot of assembly code they came up with this diagram:  
+> For more specific details see the source article.
+> 
+> ![Mirroring schema](https://user-images.githubusercontent.com/11635557/114272381-3e4b1c80-9a16-11eb-909e-281a895d3749.jpeg)  
+> 
+> -- <cite>[hkeyxif](https://www.itread01.com/hkeyxif.html)</cite>
+

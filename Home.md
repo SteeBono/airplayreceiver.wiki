@@ -749,7 +749,7 @@ To initialize the CTR Decrypter we need to:
 Something like this:  
 ![method_hash_ctr_init](https://user-images.githubusercontent.com/11635557/114273771-ba942e80-9a1b-11eb-8cad-15819f5eabdf.png)
   
-> The package we will receive from the client will be encrypted and will consist of:  
+> The package we will receive from the client will consist of:  
 > * payloadsize: size of encrypted data  
 > * payloadtype: type of data (0 - decrypt video data, 1 - process sps/pps)  
 > * payloadoption: ????  

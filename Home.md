@@ -11,10 +11,10 @@ This guide is not meant to incite hacking.
 ## Knowledge info
 | Protocols used | Enc/Dec Algorithm used | Audio and Video foundation used |
 |----------------|-----------------|---------------------------------|
-| [mDNS](https://tools.ietf.org/html/rfc6762) | [ed25519](https://tools.ietf.org/html/rfc8032) | [H264]() |
-| [HTTP]() | [AES CBC](https://tools.ietf.org/html/rfc3602) | [AAC]() |
-| [RTP](https://en.wikipedia.org/wiki/Real-time_Transport_Protocol) | [AES CTR](https://tools.ietf.org/html/rfc3686) | [ALAC]() |
-| [RTSP](https://it.wikipedia.org/wiki/Real_Time_Streaming_Protocol) | [curve25519](https://en.wikipedia.org/wiki/Curve25519) | [PWM]() |
+| [mDNS](https://tools.ietf.org/html/rfc6762) | [ed25519](https://tools.ietf.org/html/rfc8032) | [H264](https://en.wikipedia.org/wiki/Advanced_Video_Coding) |
+| [HTTP](https://tools.ietf.org/html/rfc2616) | [AES CBC](https://tools.ietf.org/html/rfc3602) | [AAC](https://en.wikipedia.org/wiki/Advanced_Audio_Coding) |
+| [RTP](https://en.wikipedia.org/wiki/Real-time_Transport_Protocol) | [AES CTR](https://tools.ietf.org/html/rfc3686) | [ALAC](https://en.wikipedia.org/wiki/Apple_Lossless) |
+| [RTSP](https://it.wikipedia.org/wiki/Real_Time_Streaming_Protocol) | [curve25519](https://en.wikipedia.org/wiki/Curve25519) | [PWM](https://en.wikipedia.org/wiki/Pulse-width_modulation) |
 | [NTP](https://en.wikipedia.org/wiki/Network_Time_Protocol) | - | - |
 
 ## Service Discovery
@@ -176,7 +176,7 @@ These are the time-ordered requests and responses.
 You can also understand this from the CSeq header as it is incremental.  
   
     ------ REQUEST GET /info ------
-    
+      
     GET /info RTSP/1.0
     X-Apple-ProtocolVersion: 1
     Content-Length: 70
@@ -185,11 +185,11 @@ You can also understand this from the CSeq header as it is incremental.
     DACP-ID: 6DF49EFF3D005B18
     Active-Remote: 2578169230
     User-Agent: AirPlay/415.3
-
+      
     bplist00...Yqualifier..ZtxtAirPlay..................................."
-    
-    // Request is 'x-apple-binary-plist', after decoding:
-    
+  
+Request is 'x-apple-binary-plist', after decoding:
+      
     <plist version="1.0">
     <dict>
       <key>qualifier</key>
@@ -204,22 +204,21 @@ Useful information:
 To understand how to decode 'x-apple-binary-plist' format, read this amazing article by [Christos Karaiskos](https://medium.com/@karaiskc/understanding-apples-binary-property-list-format-281e6da00dbd).  
   
     ------ RESPONSE GET /info ------
-
+      
     RTSP/1.0 200 OK
     Content-Length: 1689
     Content-Type: application/x-apple-binary-plist
     Server: AirTunes/220.68
     CSeq: 0
-    
+      
     bplist00.......YaudioType........
     .....$&(*.... .
-    
+      
     ...%')+TtypeXdisplaysTuuid_..audioInputFormatsXfeatures[refreshRate.. "..!!._..aa:54:01:af:c3:c1...dUmodel.<VheightZAppleTV2,1]sourceVersion_..keepAliveLowPower.-/123456(9;<.0!!!0.78:!=]widthPhysicalV220.68.......[overscanned[widthPixelsO. .w'...n....R^....R..h?.!....$eT.ZmacAddress...,.....\audioFormatsTname.Rvv.....Z..._..inputLatencyMicros[statusFlagsWAppleTV.. "..!!.Wdefault_.$2e388006-13ba-4041-9a67-25dd4a43d536......._..outputLatencyMicros^audioLatenciesXrotation..\heightPixelsVmaxFPSXdeviceID_..audioOutputFormats_.$e0ff8a27-6738-3d56-8a16-cc53aacee925_..keepAliveSendStatsAsBody^heightPhysical.eUwidthRpiRpk..#..8............R.C...".d...j.N.....g.....W.T...+.
     .:...M...............v.i...v... .....a.m.?.P.....................j...........H.@...............>................
     
-    
-    // Response is 'x-apple-binary-plist', after decoding:
-
+Response is 'x-apple-binary-plist', after decoding:
+  
     <plist version="1.0">
       <dict>
         <key>sdk</key>
@@ -343,27 +342,27 @@ To understand how to decode 'x-apple-binary-plist' format, read this amazing art
 
 WARN: This response was sniffed by WireShark from my Smart TV (Samsung 7 Series 43) and not from an AppleTV.
   
-  ------ REQUEST POST /pair-setup ------
-  
-  POST /pair-setup RTSP/1.0
-  Content-Length: 32
-  Content-Type: application/octet-stream
-  CSeq: 1
-  DACP-ID: 6DF49EFF3D005B18
-  Active-Remote: 2578169230
-  User-Agent: AirPlay/415.3
-
-  ...............d.......?..1...Rt
-  
-  ------ RESPONSE POST /pair-setup ------
-  
-  RTSP/1.0 200 OK
-  Content-Type: application/octet-stream
-  Content-Length: 32
-  Server: AirTunes/220.68
-  CSeq: 1
-
-  ....M.r..Ek!S.......b...r...s.P3
+    ------ REQUEST POST /pair-setup ------
+      
+    POST /pair-setup RTSP/1.0
+    Content-Length: 32
+    Content-Type: application/octet-stream
+    CSeq: 1
+    DACP-ID: 6DF49EFF3D005B18
+    Active-Remote: 2578169230
+    User-Agent: AirPlay/415.3
+      
+    ...............d.......?..1...Rt
+      
+    ------ RESPONSE POST /pair-setup ------
+      
+    RTSP/1.0 200 OK
+    Content-Type: application/octet-stream
+    Content-Length: 32
+    Server: AirTunes/220.68
+    CSeq: 1
+      
+    ....M.r..Ek!S.......b...r...s.P3
   
 Client (iOS Device) send this request to ask for our Ed25519 public key.  
 It send a body of 32 bytes and we must return 32 bytes.  
@@ -385,7 +384,7 @@ You can ignore the request body and return the key.
 > -- <cite>[hkeyxif](https://www.itread01.com/hkeyxif.html)</cite>
 
     ------ REQUEST POST /pair-verify [CSeq: 2] ------
-    
+      
     POST /pair-verify RTSP/1.0
     X-Apple-PD: 1
     X-Apple-AbsoluteTime: 566789538
@@ -395,23 +394,23 @@ You can ignore the request body and return the key.
     DACP-ID: 6DF49EFF3D005B18
     Active-Remote: 2578169230
     User-Agent: AirPlay/415.3
-    
+       
     .....L?..Fl/...j.Z3...d.....J..s.i37...............a.......|..0...Rt
-    
+      
     ------ RESPONSE POST /pair-verify [CSeq: 2] ------
-    
+      
     RTSP/1.0 200 OK
     Content-Type: application/octet-stream
     Content-Length: 96
     Server: AirTunes/220.68
     CSeq: 2
-    
+      
     ..a..?..abme......3|
     |k............r...s2d8..J
     ..l.dd..a.....?....F..(..+ ..7f.~.x~..|.........
-
+      
     ------ REQUEST POST /pair-verify [CSeq: 3] ------
-
+      
     POST /pair-verify RTSP/1.0
     X-Apple-PD: 1
     X-Apple-AbsoluteTime: 566789538
@@ -421,12 +420,12 @@ You can ignore the request body and return the key.
     DACP-ID: 6DF49EFF3D005B18
     Active-Remote: 2578169230
     User-Agent: AirPlay/415.3
-
+      
     .............|.<....-..s.w...w....r...K.Lp...}.L
     ..Q....r_o...T.k2."
-
+      
     ------ RESPONSE POST /pair-verify [CSeq: 3] ------
-
+      
     RTSP/1.0 200 OK
     Content-Type: application/octet-stream
     Content-Length: 0
@@ -470,7 +469,7 @@ We must initialize the AES CTR 128 chiper with ecdh_shared key and Verify the si
 > -- <cite>[hkeyxif](https://www.itread01.com/hkeyxif.html)</cite>
 
     ------ REQUEST POST /fp-setup [CSeq: 4] ------
-    
+      
     POST /fp-setup RTSP/1.0
     X-Apple-ET: 32
     Content-Length: 16
@@ -479,21 +478,21 @@ We must initialize the AES CTR 128 chiper with ecdh_shared key and Verify the si
     DACP-ID: 6DF49EFF3D005B18
     Active-Remote: 2578169230
     User-Agent: AirPlay/415.3
-
+      
     FPLY...............
-    
+          
     ------ RESPONSE POST /fp-setup [CSeq: 4] ------
-    
+          
     RTSP/1.0 200 OK
     Content-Length: 142
     Server: AirTunes/220.68
     Content-Type: application/octet-stream
-    
+          
     FPLY..............D.....K.L/...........a....?....vd.J...Z....g....q...f....h..A>
     SK.[.r..t..E.......O.uY............U.B.....V.@...=.u....
-
+      
     ------ REQUEST POST /fp-setup [CSeq: 5] ------
-    
+          
     POST /fp-setup RTSP/1.0
     X-Apple-ET: 32
     Content-Length: 164
@@ -502,16 +501,16 @@ We must initialize the AES CTR 128 chiper with ecdh_shared key and Verify the si
     DACP-ID: 6DF49EFF3D005B18
     Active-Remote: 2578169230
     User-Agent: AirPlay/415.3
-
+      
     FPLY..................as90d..K./......A.vv.CC.??....^l8asd([~/. ....Z......O.up.....6q>2....L...+.?.??....^l8..E.................L#....
-
+      
     ------ RESPONSE POST /fp-setup [CSeq: 5] ------
-    
+          
     RTSP/1.0 200 OK
     Content-Length: 32
     Server: AirTunes/220.68
     Content-Type: application/octet-stream
-    
+          
     FPLY..........A.l........B.....
   
 [CSeq: 4] Client (iOS Device) send 16 bytes request.  
@@ -904,9 +903,10 @@ Something like that:
 Timing port is used as an ntp pair.
   
     Receiver -> Client
-    80 d2 00 07 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 83 aa 7e 80 00 00 00 f3
       
+    80 d2 00 07 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 83 aa 7e 80 00 00 00 f3
     Client -> Receiver
+      
     80 d3 00 07 00 00 00 00 83 aa 7e 80 00 00 00 f3 83 b7 bc e9 3b d6 ea c8 83 b7 bc e9 3b e1 ae 70
   
 Receiver send 32 bytes.  
@@ -921,7 +921,139 @@ Control port is used to receive infos about RTP and to receive the retransmitted
 
 If type is 0x56 the package will contain the retransmitted audio package
 If type is 0x54 the package will contain infos about RTP
+  
+## Extras
+  
+Here you will find other generic requests handled by the AirTunes service.  
+  
+### GET PARAMETER
+  
+    ------ REQUEST GET_PARAMETER rtsp:// [CSeq: x] ------
+     
+    GET_PARAMETER rtsp://192.168.1.24/2893748923472384328 RTSP/1.0
+    Content-Length: 8
+    Content-Type: text/parameters
+    CSeq: x
+    DACP-ID: 6DF49EFF3D005B18
+    Active-Remote: 2578169230
+    User-Agent: AirPlay/415.3
+      
+    volume
+      
+    ------ RESPONSE GET_PARAMETER rtsp:// [CSeq: x] ------
+      
+    RTSP/1.0 200 OK
+    Content-Type: text/parameters
+    Content-Length: 13
+    Server: AirTunes/220.68
+    CSeq: x
+      
+    volume: 0.0
+  
+The client makes this call when it wants to know the receiver's volume level.  
+The body of the request has the content type 'text/parameters'; the parameter here is 'volume'.  
+  
+Response for that request must be 200 OK with a 'text/parameters' body like that:  
+  
+    volume: 10.0\r\n
+  
+Where 'volume' is the parameter and '10.0' is the value.  
+  
+### SET PARAMETER
+  
+    ------ REQUEST SET_PARAMETER rtsp:// [CSeq: x] ------
+      
+    SET_PARAMETER rtsp://192.168.1.24/2893748923472384328 RTSP/1.0
+    Content-Length: 20
+    Content-Type: text/parameters
+    CSeq: x
+    DACP-ID: 6DF49EFF3D005B18
+    Active-Remote: 2578169230
+    User-Agent: AirPlay/415.3
+      
+    volume: -12.000000
+      
+    ------ RESPONSE SET_PARAMETER rtsp:// [CSeq: x] ------
+      
+    RTSP/1.0 200 OK
+    Server: AirTunes/220.68
+    CSeq: x
+  
+The client makes this call when it wants to change the receiver's volume level.  
+The body of the request has the content type 'text/parameters'; the parameter here is 'volume' and the value is '-12.000000'.  
+  
+Response for that request must be 200 OK without body.  
+  
+### FEEDBACK
+  
+    ------ REQUEST POST /feedback [CSeq: x] ------
+      
+    POST /feedback RTSP/1.0
+    CSeq: x
+    DACP-ID: 6DF49EFF3D005B18
+    Active-Remote: 2578169230
+    User-Agent: AirPlay/415.3
+      
+    ------ RESPONSE POST /feedback [CSeq: x] ------
+      
+    RTSP/1.0 200 OK
+    Server: AirTunes/220.68
+    CSeq: x
+  
+The client makes this call to ensure the receiver is alive.  
+The classic 'heartbeat'.  
+  
+Response for that request must be 200 OK without body.  
+  
+### TEARDOWN
+  
+    ------ REQUEST TEARDOWN rtsp:// [CSeq: x] ------
+      
+    TEARDOWN rtsp://192.168.1.24/2893748923472384328 RTSP/1.0
+    Content-Length: 69
+    Content-Type: application/x-apple-binary-plist
+    CSeq: x
+    DACP-ID: 6DF49EFF3D005B18
+    Active-Remote: 2578169230
+    User-Agent: AirPlay/415.3
+      
+    bplist00...Wstreams.....Ttype.`......................................
+      
+    ------ RESPONSE TEARDOWN rtsp:// [CSeq: x] ------
+      
+    RTSP/1.0 200 OK
+    Connection: close
+    Server: AirTunes/220.68
+    CSeq: x
+  
+The client makes this call when it wants to stop screen mirroring and audio streaming.
+  
+The request is 'x-apple-binary-plist' data, after decoding:
+  
+    <plist version="1.0">
+      <dict>
+        <key>streams</key>
+        <array>
+          <dict>
+            <key>type</key>
+            <integer>96</integer>
+          </dict>
+        </array>
+      </dict>
+    </plist>
 
-### Extras
+As you can see, the client sends the type of service to be destroyed.
 
-To be continued...
+Type:
+- 96: receiver can destroy audio service
+- 110: receiver can destroy mirroring service
+
+## Conclusions
+
+Having this information will make implementing the protocol easier than expected.  
+It is also possible to create the client following the same logic in reverse.  
+  
+Thanks to this project, I can say that I have improved my skills.  
+  
+Thanks for reading,  
+S.  

@@ -212,7 +212,7 @@ To understand how to decode 'x-apple-binary-plist' format, read this amazing art
     CSeq: 0
     
     bplist00.......YaudioType........
-    .....$&(*....	.
+    .....$&(*.... .
     
     ...%')+TtypeXdisplaysTuuid_..audioInputFormatsXfeatures[refreshRate.. "..!!._..aa:54:01:af:c3:c1...dUmodel.<VheightZAppleTV2,1]sourceVersion_..keepAliveLowPower.-/123456(9;<.0!!!0.78:!=]widthPhysicalV220.68.......[overscanned[widthPixelsO. .w'...n....R^....R..h?.!....$eT.ZmacAddress...,.....\audioFormatsTname.Rvv.....Z..._..inputLatencyMicros[statusFlagsWAppleTV.. "..!!.Wdefault_.$2e388006-13ba-4041-9a67-25dd4a43d536......._..outputLatencyMicros^audioLatenciesXrotation..\heightPixelsVmaxFPSXdeviceID_..audioOutputFormats_.$e0ff8a27-6738-3d56-8a16-cc53aacee925_..keepAliveSendStatsAsBody^heightPhysical.eUwidthRpiRpk..#..8............R.C...".d...j.N.....g.....W.T...+.
     .:...M...............v.i...v... .....a.m.?.P.....................j...........H.@...............>................
@@ -343,27 +343,27 @@ To understand how to decode 'x-apple-binary-plist' format, read this amazing art
 
 WARN: This response was sniffed by WireShark from my Smart TV (Samsung 7 Series 43) and not from an AppleTV.
   
-	------ REQUEST POST /pair-setup ------
-	
-	POST /pair-setup RTSP/1.0
-	Content-Length: 32
-	Content-Type: application/octet-stream
-	CSeq: 1
-	DACP-ID: 6DF49EFF3D005B18
-	Active-Remote: 2578169230
-	User-Agent: AirPlay/415.3
+  ------ REQUEST POST /pair-setup ------
+  
+  POST /pair-setup RTSP/1.0
+  Content-Length: 32
+  Content-Type: application/octet-stream
+  CSeq: 1
+  DACP-ID: 6DF49EFF3D005B18
+  Active-Remote: 2578169230
+  User-Agent: AirPlay/415.3
 
-	...............d.......?..1...Rt
-	
-	------ RESPONSE POST /pair-setup ------
-	
-	RTSP/1.0 200 OK
-	Content-Type: application/octet-stream
-	Content-Length: 32
-	Server: AirTunes/220.68
-	CSeq: 1
+  ...............d.......?..1...Rt
+  
+  ------ RESPONSE POST /pair-setup ------
+  
+  RTSP/1.0 200 OK
+  Content-Type: application/octet-stream
+  Content-Length: 32
+  Server: AirTunes/220.68
+  CSeq: 1
 
-	....M.r..Ek!S.......b...r...s.P3
+  ....M.r..Ek!S.......b...r...s.P3
   
 Client (iOS Device) send this request to ask for our Ed25519 public key.  
 It send a body of 32 bytes and we must return 32 bytes.  
@@ -537,118 +537,117 @@ First 12 bytes are fairplay header (0x46, 0x50, 0x4c, 0x59, 0x03, 0x01, 0x04, 0x
 The remaining bytes are the last 20 bytes of the request.  
   
 ### AirTunes - Mirroring Data Setup
-After the handshake protocol, there will be two SETUP requests used to initialize Mirroring.
+After the handshake protocol, there will be two SETUP requests used to initialize screen Mirroring.
   
-	------ REQUEST SETUP rtsp:// [CSeq: 6] ------
-
-	SETUP rtsp://192.168.1.24/2893748923472384328 RTSP/1.0
-	Content-Length: 535
-	Content-Type: application/x-apple-binary-plist
-	CSeq: 6
-	DACP-ID: 6DF49EFF3D005B18
-	Active-Remote: 2578169230
-	User-Agent: AirPlay/415.3
-
-	bplist00...........	
-	..
-	.................RetSeiv^timingProtocol[sessionUUIDVosName^osBuildVersion]sourceVersionZtimingPort_..isScreenMirroringSessionYosVersionTekeyXdeviceIDUmodelTnameZmacAddress. O....mD..9o.YRR.0./SNTP_.$43C10532-7CBC-419E-9BB3-528F7D6F9AE0YiPhone OSV16A404W371.4.7...	V12.0.1O.HFPLY.......<.....nT=......9..X......w.Jw9.t.v..iK.c....Tj.u..G..KL.....X_..DC:A3:F1:B2:A6:DAYiPhone9,1jT..2v.. .i.P.h.o.n.e_..DC:0C:5C:B7:D6:D8...).,.0.?.K.R.a.o.z.......................
-	....... .'.r......................................
-
-	------ RESPONSE SETUP rtsp:// [CSeq: 6] ------
-
-	RTSP/1.0 200 OK
-	Content-Length: 0
-	Server: AirTunes/220.68
-	CSeq: 6
-	
-	------ REQUEST SETUP rtsp:// [CSeq: 10] ------
-	
-	SETUP rtsp://192.168.1.24/2893748923472384328 RTSP/1.0
-	Content-Length: 188
-	Content-Type: application/x-apple-binary-plist
-	CSeq: 10
-	DACP-ID: 6DF49EFF3D005B18
-	Active-Remote: 2578169230
-	User-Agent: AirPlay/415.3
-	
-	bplist00...Wstreams.........Ttype]timestampInfo_..streamConnectionID.n.	.....
-	.TnameUSubSu.
-
-	UBePxT.
-	.UAfPxT.
-	.UBefEn.
-	.UEmEnc.D...6QD......!/DFLOTZ]cfloux~................................
-	
-	------ RESPONSE SETUP rtsp:// [CSeq: 10] ------
-	
-	RTSP/1.0 200 OK
-	Content-Length: 120
-	Date: Tue, 18 Dec 2018 01:32:18 GMT
-	Content-Type: application/x-apple-binary-plist
-	Server: AirTunes/220.68
-
-	bplist00..l.n.....YeventPort...ZtimingPortWstreamsXdataPort....cTtype...
-	.	.E*;
-	2.@....=...............................L
+    ------ REQUEST SETUP rtsp:// [CSeq: 6] ------
+      
+    SETUP rtsp://192.168.1.24/2893748923472384328 RTSP/1.0
+    Content-Length: 535
+    Content-Type: application/x-apple-binary-plist
+    CSeq: 6
+    DACP-ID: 6DF49EFF3D005B18
+    Active-Remote: 2578169230
+    User-Agent: AirPlay/415.3
+      
+    bplist00........... 
+    ..
+    .................RetSeiv^timingProtocol[sessionUUIDVosName^osBuildVersion]sourceVersionZtimingPort_..isScreenMirroringSessionYosVersionTekeyXdeviceIDUmodelTnameZmacAddress. O....mD..9o.YRR.0./SNTP_.$43C10532-7CBC-419E-9BB3-528F7D6F9AE0YiPhone OSV16A404W371.4.7..    V12.0.1O.HFPLY.......<.....nT=......9..X......w.Jw9.t.v..iK.c....Tj.u..G..KL.....X_..DC:A3:F1:B2:A6:DAYiPhone9,1jT..2v.. .i.P.h.o.n.e_..DC:0C:5C:B7:D6:D8...).,.0.?.K.R.a.o.z.......................
+    ....... .'.r......................................
+      
+    ------ RESPONSE SETUP rtsp:// [CSeq: 6] ------
+      
+    RTSP/1.0 200 OK
+    Content-Length: 0
+    Server: AirTunes/220.68
+    CSeq: 6
+      
+    ------ REQUEST SETUP rtsp:// [CSeq: 10] ------
+      
+    SETUP rtsp://192.168.1.24/2893748923472384328 RTSP/1.0
+    Content-Length: 188
+    Content-Type: application/x-apple-binary-plist
+    CSeq: 10
+    DACP-ID: 6DF49EFF3D005B18
+    Active-Remote: 2578169230
+    User-Agent: AirPlay/415.3
+      
+    bplist00...Wstreams.........Ttype]timestampInfo_..streamConnectionID.n. .....
+    .TnameUSubSu.
+      
+    UBePxT.
+    .UAfPxT.
+    .UBefEn.
+    .UEmEnc.D...6QD......!/DFLOTZ]cfloux~................................
+      
+    ------ RESPONSE SETUP rtsp:// [CSeq: 10] ------
+      
+    RTSP/1.0 200 OK
+    Content-Length: 120
+    Content-Type: application/x-apple-binary-plist
+    Server: AirTunes/220.68
+      
+    bplist00..l.n.....YeventPort...ZtimingPortWstreamsXdataPort....cTtype...
+    . .E*;
+    2.@....=...............................L
   
 The first request is 'x-apple-binary-plist' data, after decoding:  
-  	
-	// REQUEST [CSeq: 6] DECODED
-	<plist version="1.0">
-	  <dict>
-	    <key>et</key>
-	    <integer>32</integer>
-	    <key>eiv</key>
-	    <data>
-	      Ct34RID9D/KJALLCJzDWi==
-	    </data>
-	    <key>timingProtocol</key>
-	    <string>NTP</string>
-	    <key>sessionUUID</key>
-	    <string>532E49A1-E89A-75D3-A355-426614181992</string>
-	    <key>osName</key>
-	    <string>iPhone OS</string>
-	    <key>osBuildVersion</key>
-	    <string>18A8395</string>
-	    <key>sourceVersion</key>
-	    <string>420.4.7</string>
-	    <key>timingPort</key>
-	    <integer>60373</integer>
-	    <key>isScreenMirroringSession</key>
-	    <true/>
-	    <key>osVersion</key>
-	    <string>14.4.2</string>
-	    <key>ekey</key>
-	    <data>
-	      RlCFAVGFAQHFAAA7ASDDAALLvUD1C2vqRjLK9wtJY6v9AS9d5dLLzn2JSJ2ysNpS4VasdkFHlOkAusDqUeXzEoAiDLdF/5Y
-	    </data>
-	    <key>deviceID</key>
-	    <string>2A:1B:57:36:38:D4</string>
-	    <key>model</key>
-	    <string>iPhone13,3</string>
-	    <key>name</key>
-	      <string>SteeBono</string>
-	    <key>macAddress</key>
-	    <string>DC:2A:4C:A7:B2:E4</string>
-	  </dict>
-	</plist>
+    
+    // REQUEST [CSeq: 6] DECODED
+    <plist version="1.0">
+      <dict>
+        <key>et</key>
+        <integer>32</integer>
+        <key>eiv</key>
+        <data>
+          Ct34RID9D/KJALLCJzDWi==
+        </data>
+        <key>timingProtocol</key>
+        <string>NTP</string>
+        <key>sessionUUID</key>
+        <string>532E49A1-E89A-75D3-A355-426614181992</string>
+        <key>osName</key>
+        <string>iPhone OS</string>
+        <key>osBuildVersion</key>
+        <string>18A8395</string>
+        <key>sourceVersion</key>
+        <string>420.4.7</string>
+        <key>timingPort</key>
+        <integer>60373</integer>
+        <key>isScreenMirroringSession</key>
+        <true/>
+        <key>osVersion</key>
+        <string>14.4.2</string>
+        <key>ekey</key>
+        <data>
+          RlCFAVGFAQHFAAA7ASDDAALLvUD1C2vqRjLK9wtJY6v9AS9d5dLLzn2JSJ2ysNpS4VasdkFHlOkAusDqUeXzEoAiDLdF/5Y
+        </data>
+        <key>deviceID</key>
+        <string>2A:1B:57:36:38:D4</string>
+        <key>model</key>
+        <string>iPhone13,3</string>
+        <key>name</key>
+          <string>SteeBono</string>
+        <key>macAddress</key>
+        <string>DC:2A:4C:A7:B2:E4</string>
+      </dict>
+    </plist>
   
 As you can see the first request give us useful informations like:  
 - ekey: AES Key (we have to save this data because we will need it later)
 - eiv: AES IV (we have to save this data because we will need it later)
 - timingPort: port used for the heartbeat (you can change in the response)  
 - timingProtocol: protocol used to send timing data  
-- isScreenMirroringSession: boolean used to indicate the type of streaming  
+- isScreenMirroringSession: boolean used to indicate the type of streaming (video or audio only)  
   
-Response for the first request must be 200 OK with a 'x-apple-binary-plist' body like that:  
+Response for the first request must be 200 OK with a 'x-apple-binary-plist' body like this:  
   
-	<plist version="1.0">
-	<dict>
-	  <key>eventPort</key>
-	  <integer>52244</integer>
-	  <key>timingPort</key>
-	  <integer>7011</integer>
-	</plist>
+    <plist version="1.0">
+    <dict>
+      <key>eventPort</key>
+      <integer>52244</integer>
+      <key>timingPort</key>
+      <integer>7011</integer>
+    </plist>
   
 Here you can return the same port used by AirTunes and manage timing and event requests directly from the AirTunes service.
   
@@ -660,76 +659,178 @@ Receiver response can contains the following:
   
 The second request is 'x-apple-binary-plist' data, after decoding:  
   
-	<plist version="1.0">
-	<dict>
-	  <key>streams</key>
-	    <array>
-	      <dict>
-	        <key>type</key>
-	        <integer>110</integer>
-	        <key>timestampInfo</key>
-	        <array>
-	          <dict>
-	            <key>name</key>
-	            <string>SubSu</string>
-	          </dict>
-	          <dict>
-	            <key>name</key>
-	            <string>BePxT</string>
-	          </dict>
-	          <dict>
-	            <key>name</key>
-	            <string>AfPxT</string>
-	          </dict>
-	          <dict>
-	            <key>name</key>
-	            <string>BefEn</string>
-	          </dict>
-	          <dict>
-	            <key>name</key>
-	            <string>EmEnc</string>
-	          </dict>
-	        </array>
-	        <key>streamConnectionID</key>
-	        <integer>298347298472738472</integer>
-	      </dict>
-	    </array>
-	  </dict>
-	</plist>
+    <plist version="1.0">
+    <dict>
+      <key>streams</key>
+        <array>
+          <dict>
+            <key>type</key>
+            <integer>110</integer>
+            <key>timestampInfo</key>
+            <array>
+              <dict>
+                <key>name</key>
+                <string>SubSu</string>
+              </dict>
+              <dict>
+                <key>name</key>
+                <string>BePxT</string>
+              </dict>
+              <dict>
+                <key>name</key>
+                <string>AfPxT</string>
+              </dict>
+              <dict>
+                <key>name</key>
+                <string>BefEn</string>
+              </dict>
+              <dict>
+                <key>name</key>
+                <string>EmEnc</string>
+              </dict>
+            </array>
+            <key>streamConnectionID</key>
+            <integer>298347298472738472</integer>
+          </dict>
+        </array>
+      </dict>
+    </plist>
   
 As you can see the second request give us two useful infos:
-- type: type of streaming (110: screen mirroring, 96: audio streaming)
+- type: type of streaming
+  * 96: Real time audio
+  * 103: Buffered audio
+  * 110: Screen Mirroring
+  * 120: Playback
+  * 130: Remote control
 - streamConnectionID: id of current connection (we have to save this data because we will need it later)
 
 Here you must initialize Mirroring Service on 7020 port to handle H264 data.  
   
-Response for the second request must be 200 OK with a 'x-apple-binary-plist' body like that:  
+Response for the second request must be 200 OK with a 'x-apple-binary-plist' body like this:  
   
-	<plist version="1.0">
-	  <dict>
-	    <key>streams</key>
-	    <array>
-	      <dict>
-	        <key>dataPort</key>
-	        <integer>7020</integer>
-	        <key>type</key>
-	        <integer>110</integer>
-	      </dict>
-	    </array>
-	  </dict>
-	</plist>
+    <plist version="1.0">
+      <dict>
+        <key>streams</key>
+        <array>
+          <dict>
+            <key>dataPort</key>
+            <integer>7020</integer>
+            <key>type</key>
+            <integer>110</integer>
+          </dict>
+        </array>
+      </dict>
+    </plist>
 
 Receiver response must contains the following:
 - type: type of streaming
+  * 96: Real time audio
+  * 103: Buffered audio
+  * 110: Screen Mirroring
+  * 120: Playback
+  * 130: Remote control
 - dataPort: port used from the client to send video streaming data to the receiver  
   
-### AirPlay - Screen Mirroring
+### AirTunes - Audio Data Setup
+After the handshake protocol (if you streaming only audio) or after mirroring data SETUP, there will be another SETUP request used to initialize Audio streaming.  
   
-After the SETUP, the client will start sending the encrypted H264 video stream.
+    ------ REQUEST SETUP rtsp:// [CSeq: 17] ------
+    
+    SETUP rtsp://192.168.1.24/2893748923472384328 RTSP/1.0
+    Content-Length: 199
+    Content-Type: application/x-apple-binary-plist
+    CSeq: 17
+    DACP-ID: 6DF49EFF3D005B18
+    Active-Remote: 2578169230
+    User-Agent: AirPlay/415.3
+    
+    bplist00...Wstreams........ 
+    ..
+    .
+    ......ZlatencyMax^redundantAudioZlatencyMinRctSspf[controlPort[usingScreen[audioFormatTtype.............  ......`....(3BMPT`lx}.......................................
+    
+    ------ RESPONSE SETUP rtsp:// [CSeq: 17] ------
+    
+    RTSP/1.0 200 OK
+    Content-Length: 118
+    Content-Type: application/x-apple-binary-plist
+    Server: AirTunes/220.68
+    
+    bplist00..D........ ..
+    ..ZtimingPortWstreams..hXdataPort.`Ttype[controlPort.$.
+    /.?,:8................................K
   
-Filter used on WireShark: _(ip.src==RECEIVER_IP || ip.src==SENDER_IP) && (ip.dst==RECEIVER_IP || ip.dst==SENDER_IP) && ( udp || (tcp.srcport != SENDER_AIRTUNES_PORT && tcp.dstport != RECEIVER_AIRTUNES_PORT))_  
-In WireShark you can see the parsing by right-clicking -> UDP Package -> Decode As -> NTP.  
+The request is 'x-apple-binary-plist' data, after decoding:  
   
+    <plist version="1.0">
+      <dict>
+        <key>streams</key>
+        <array>
+          <dict>
+            <key>latencyMax</key>
+            <integer>3750</integer>
+            <key>redundantAudio</key>
+            <integer>2</integer>
+            <key>latencyMin</key>
+            <integer>3750</integer>
+            <key>ct</key>
+            <integer>8</integer>
+            <key>spf</key>
+            <integer>480</integer>
+            <key>controlPort</key>
+            <integer>63658</integer>
+            <key>usingScreen</key>
+            <true/>
+            <key>audioFormat</key>
+            <integer>16777216</integer>
+            <key>type</key>
+            <integer>96</integer>
+          </dict>
+        </array>
+      </dict>
+    </plist>
+  
+As you can see this request give us useful informations like:  
+- latencyMax: the audio latency  
+- redundantAudio: redundancy when transmitting audio frames across a lossy network transport  
+- latencyMin: the audio latency  
+- ct: compression type  
+- spf: frames per packet  
+- controlPort: port used to request resend lost packet  
+- usingScreen: boolean used to indicate the type of streaming (video + audio or audio only)  
+- audioFormat: the audio format  
+  * 0x0: PCM  
+  * 0x40000: ALAC (96 AppleLossless, 96 352 0 16 40 10 14 2 255 0 0 44100)  
+  * 0x400000: AAC (96 mpeg4-generic/44100/2, 96 mode=AAC-main; constantDuration=1024)  
+  * 0x1000000: AAC_ELD (96 mpeg4-generic/44100/2, 96 mode=AAC-eld; constantDuration=480)  
+- type: type of streaming  
+  * 96: Real time audio  
+  * 103: Buffered audio  
+  * 110: Screen Mirroring  
+  * 120: Playback  
+  * 130: Remote control  
+  
+Response for this request must be 200 OK with a 'x-apple-binary-plist' body like this:  
+  
+    <plist version="1.0">
+    <dict>
+      <key>eventPort</key>
+      <integer>52244</integer>
+      <key>timingPort</key>
+      <integer>7011</integer>
+    </plist>
+  
+Here you can return the same port used by AirTunes and manage timing and event requests directly from the AirTunes service.  
+  
+Receiver response must contains the following:  
+- eventPort: port used from the client to send events to the receiver  
+  
+Receiver response can contains the following:  
+- timingPort: port used as an ntp pair (only if you want change the port sent from client)  
+
+### AirPlay - Decrypt AES Key
+
 Before we can decrypt the video stream, we need to decrypt the AES Key received during the first SETUP request.  
 To decrypt the AES Key, we need the KeyMessage that we have saved after receiving the CSeq 5 request.
   
@@ -739,6 +840,13 @@ Below is a small piece of code that I wrote starting from the original written i
 ![OmgHax](https://user-images.githubusercontent.com/11635557/114273329-e57d8300-9a19-11eb-8dfb-18132b33eb5b.png)
 ![OmgHax](https://user-images.githubusercontent.com/11635557/114273480-7c4a3f80-9a1a-11eb-83e6-5b472ac12073.png)
   
+### AirPlay - Screen Mirroring
+  
+After the SETUP, the client will start sending the encrypted H264 video stream.
+  
+Filter used on WireShark: _(ip.src==RECEIVER_IP || ip.src==SENDER_IP) && (ip.dst==RECEIVER_IP || ip.dst==SENDER_IP) && ( udp || (tcp.srcport != SENDER_AIRTUNES_PORT && tcp.dstport != RECEIVER_AIRTUNES_PORT))_  
+In WireShark you can see the parsing by right-clicking -> UDP Package -> Decode As -> NTP.  
+  
 After decrypting the AES key, we can initialize the AES CTR Decrypter.  
 To initialize the CTR Decrypter we need to:  
 * Perform a combined hash between AES Key and Ecdh Shared (result: eaesHash)  
@@ -747,7 +855,7 @@ To initialize the CTR Decrypter we need to:
 * Take first 16 bytes of keyHash and ivHash to extract decrypted AES Key and decrypted AES IV  
 
 Something like this:  
-![method_hash_ctr_init](https://user-images.githubusercontent.com/11635557/114273771-ba942e80-9a1b-11eb-8cad-15819f5eabdf.png)
+<img width="638" alt="method_hash_ctr_init" src="https://user-images.githubusercontent.com/11635557/114273771-ba942e80-9a1b-11eb-8cad-15819f5eabdf.png">
   
 > The package we will receive from the client will consist of:  
 > * payloadsize: size of encrypted data  
@@ -764,3 +872,57 @@ Something like this:
 > 
 > -- <cite>[hkeyxif](https://www.itread01.com/hkeyxif.html)</cite>
 
+### AirPlay - Audio Streaming
+
+After the SETUP, the client will start sending the encrypted audio stream.
+
+After decrypting the AES key, we can initialize the AES CBC Decrypter.  
+To initialize the CBC Decrypter we need to:  
+* Perform a combined hash between AES Key and Ecdh Shared (result: eaesHash)  
+* Initialize AES CBC Decrypter with eaesKey and aesIV received during the first SETUP request  
+
+Something like this:  
+<img width="638" alt="method_hash_cbc_init" src="https://user-images.githubusercontent.com/11635557/114304685-da3b5d80-9ad4-11eb-8275-4de270b6deae.png">
+  
+> The package we will receive from the client will consist of:  
+> * flag: ????  
+> * type: type of data (0x56 - decrypt audio data, 0x54 - process RTP headers with NTP time)  
+> * seq number: sequential number foreach packages  
+> * timestamp: the timestamp  
+> * ssrc: ????  
+> * data: audio data (ENCRYPTED, we can DECRYPT with CBC Decrypter initialized in the previous step)  
+>  
+> After some analysis and a lot of assembly code they came up with this diagram:  
+> For more specific details see the source article.
+> 
+> ![AudioData](https://user-images.githubusercontent.com/11635557/114304714-0060fd80-9ad5-11eb-8efc-d4513c6daada.jpeg)  
+> 
+> -- <cite>[hkeyxif](https://www.itread01.com/hkeyxif.html)</cite>
+
+#### Timing Port Data
+  
+Timing port is used as an ntp pair.
+  
+    Receiver -> Client
+      
+    80 d2 00 07 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 83 aa 7e 80 00 00 00 f3
+    Client -> Receiver
+      
+    80 d3 00 07 00 00 00 00 83 aa 7e 80 00 00 00 f3 83 b7 bc e9 3b d6 ea c8 83 b7 bc e9 3b e1 ae 70
+  
+Receiver send 32 bytes.  
+First 24 bytes are fixed, last 8 bytes are the transmission time of the ntp time.  
+  
+Client send 32 bytes.
+First 8 bytes are fixed, last 24 bytes are Original Timestamp, Reveice Timestamp and Transmit Timestamp.
+  
+#### Control Port Data
+  
+Control port is used to receive infos about RTP and to receive the retransmitted audio data.
+
+If type is 0x56 the package will contain the retransmitted audio package
+If type is 0x54 the package will contain infos about RTP
+
+### Extras
+
+To be continued...

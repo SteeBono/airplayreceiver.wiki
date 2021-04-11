@@ -639,7 +639,7 @@ As you can see the first request give us useful informations like:
 - timingProtocol: protocol used to send timing data  
 - isScreenMirroringSession: boolean used to indicate the type of streaming (video or audio only)  
   
-Response for the first request must be 200 OK with a 'x-apple-binary-plist' body like this:  
+Response for the first request must be 200 OK with a 'x-apple-binary-plist' body like that:  
   
     <plist version="1.0">
     <dict>
@@ -707,7 +707,7 @@ As you can see the second request give us two useful infos:
 
 Here you must initialize Mirroring Service on 7020 port to handle H264 data.  
   
-Response for the second request must be 200 OK with a 'x-apple-binary-plist' body like this:  
+Response for the second request must be 200 OK with a 'x-apple-binary-plist' body like that:  
   
     <plist version="1.0">
       <dict>
@@ -811,7 +811,7 @@ As you can see this request give us useful informations like:
   * 120: Playback  
   * 130: Remote control  
   
-Response for this request must be 200 OK with a 'x-apple-binary-plist' body like this:  
+Response for this request must be 200 OK with a 'x-apple-binary-plist' body like that:  
   
     <plist version="1.0">
     <dict>
@@ -854,7 +854,7 @@ To initialize the CTR Decrypter we need to:
 * Perform a combined hash between a concatenation of "AirPlayStreamIv" + streamConnectionId and first 16 bytes of eaesHash (result: ivHash)  
 * Take first 16 bytes of keyHash and ivHash to extract decrypted AES Key and decrypted AES IV  
 
-Something like this:  
+Something like that:  
 <img width="638" alt="method_hash_ctr_init" src="https://user-images.githubusercontent.com/11635557/114273771-ba942e80-9a1b-11eb-8cad-15819f5eabdf.png">
   
 > The package we will receive from the client will consist of:  
@@ -881,7 +881,7 @@ To initialize the CBC Decrypter we need to:
 * Perform a combined hash between AES Key and Ecdh Shared (result: eaesHash)  
 * Initialize AES CBC Decrypter with eaesKey and aesIV received during the first SETUP request  
 
-Something like this:  
+Something like that:  
 <img width="638" alt="method_hash_cbc_init" src="https://user-images.githubusercontent.com/11635557/114304685-da3b5d80-9ad4-11eb-8275-4de270b6deae.png">
   
 > The package we will receive from the client will consist of:  
@@ -904,10 +904,9 @@ Something like this:
 Timing port is used as an ntp pair.
   
     Receiver -> Client
-      
     80 d2 00 07 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 83 aa 7e 80 00 00 00 f3
-    Client -> Receiver
       
+    Client -> Receiver
     80 d3 00 07 00 00 00 00 83 aa 7e 80 00 00 00 f3 83 b7 bc e9 3b d6 ea c8 83 b7 bc e9 3b e1 ae 70
   
 Receiver send 32 bytes.  

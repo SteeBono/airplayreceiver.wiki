@@ -959,6 +959,8 @@ Response for that request must be 200 OK with a 'text/parameters' body like that
   
 Where 'volume' is the parameter and '10.0' is the value.  
   
+Pay attention, in this case the 'SET_PARAMETER' request is used to set the volume, but it could be used to change for example the cover of the album being played, the title of a song or other information.
+  
 ### SET PARAMETER
   
     ------ REQUEST SET_PARAMETER rtsp:// [CSeq: x] ------

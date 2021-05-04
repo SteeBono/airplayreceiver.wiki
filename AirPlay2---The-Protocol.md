@@ -1,4 +1,3 @@
-# AirPlay2 - The Protocol
 > AirPlay is a proprietary protocol stack/suite developed by Apple Inc. that allows wireless streaming between devices of audio, video, device screens, and photos, together with related metadata. Originally implemented only in Apple's software and devices, it was called AirTunes and used for audio only.
 >
 > -- <cite>Wikipedia</cite>

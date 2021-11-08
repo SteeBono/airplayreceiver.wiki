@@ -812,20 +812,23 @@ As you can see this request give us useful informations like:
 Response for this request must be 200 OK with a 'x-apple-binary-plist' body like that:  
   
     <plist version="1.0">
-    <dict>
-      <key>eventPort</key>
-      <integer>52244</integer>
-      <key>timingPort</key>
-      <integer>7011</integer>
+        <dict>
+        <key>streams</key>
+            <array>
+                <dict>
+                    <key>dataPort</key>
+                    <integer>34505</integer>
+                    <key>controlPort</key>
+                    <integer>40945</integer>
+                    <key>type</key>
+                    <integer>96</integer>
+                </dict>
+            </array>
+        </dict>
     </plist>
   
-Here you can return the same port used by AirTunes and manage timing and event requests directly from the AirTunes service.  
-  
-Receiver response must contains the following:  
-- eventPort: port used from the client to send events to the receiver  
-  
-Receiver response can contains the following:  
-- timingPort: port used as an ntp pair (only if you want change the port sent from client)  
+Here you must return the dataPort and controlPort on your server that you wish the client to use for audio, as well as the type 96.  
+This is similar to the earlier type 110 response, except for the additional control port (Note the data port used for type 96 audio must be different from the one used for type 110 video).
 
 ### AirPlay - Decrypt AES Key
 
